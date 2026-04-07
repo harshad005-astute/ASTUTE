@@ -48,10 +48,6 @@ body {
   border-radius: 8px;
 }
 
-.cta:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
 .hero-content {
   max-width: 980px;
   margin: 2rem auto 0;
@@ -82,37 +78,140 @@ main {
   padding: 0 1rem;
 }
 
-.card,
-.projects {
+.card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.2rem;
   box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
-  margin-bottom: 1rem;
 }
 
-h3 {
+h3,
+h4 {
   margin-top: 0;
 }
 
-.project-grid {
+.help-text {
+  color: var(--muted);
+  margin-top: -0.25rem;
+}
+
+.controls-grid,
+.student-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
-.project-card {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+input {
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
-  background: #fbfdff;
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
 }
 
-.project-card h4 {
-  margin-top: 0;
-  margin-bottom: 0.35rem;
+.primary,
+.secondary {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.65rem 0.8rem;
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.secondary {
+  background: #eef2f9;
+  color: var(--text);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  min-height: 1.5rem;
   color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.preview-block {
+  margin-top: 1rem;
+}
+
+.certificate {
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 2px solid #0f1d4d;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at 72% 24%, #3a4fff 0%, #131842 45%, #070a1f 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.2));
+  padding: 1rem;
+}
+
+.overlay .small {
+  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  margin-bottom: 0.25rem;
+}
+
+.overlay h5 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  color: #ffe95c;
+}
+
+.overlay .year {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 footer {

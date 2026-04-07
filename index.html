@@ -3,63 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ASTUTE Tech</title>
+    <title>ASTUTE Tech | Certificate Sender</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero">
       <nav class="nav">
         <h1 class="logo">ASTUTE Tech</h1>
-        <a class="cta" href="#projects">View Projects</a>
+        <a class="cta" href="#certificate-system">Certificate Sender</a>
       </nav>
       <div class="hero-content">
-        <p class="tag">Innovating for Better Living</p>
-        <h2>Building practical technology for healthcare, nutrition, and education.</h2>
-        <p class="founder">Founded by <strong>Harshad S. Kale</strong></p>
+        <p class="tag">Workshop Automation</p>
+        <h2>Generate and send participation certificates to registered students.</h2>
+        <p class="founder">Template + student list + one-click send flow</p>
       </div>
     </header>
 
     <main>
-      <section id="about" class="card">
-        <h3>About ASTUTE Tech</h3>
-        <p>
-          ASTUTE Tech is a forward-thinking company focused on developing impactful
-          digital solutions that improve daily life and empower communities.
+      <section id="certificate-system" class="card">
+        <h3>Participate Certificate Sending System</h3>
+        <p class="help-text">
+          Upload your workshop poster image (the one you shared), add student name + year, then generate and send certificates.
         </p>
-      </section>
 
-      <section id="projects" class="projects">
-        <h3>Projects</h3>
-        <div class="project-grid">
-          <article class="project-card">
-            <h4>1) Medical Service Provider</h4>
-            <p>
-              A healthcare services platform designed to simplify access to
-              providers, appointments, and patient support.
-            </p>
-          </article>
+        <div class="controls-grid">
+          <label class="field">
+            <span>Certificate background image</span>
+            <input id="templateInput" type="file" accept="image/*" />
+          </label>
 
-          <article class="project-card">
-            <h4>2) Perfect Diet App</h4>
-            <p>
-              A personalized nutrition app that helps users plan balanced meals
-              and track health goals effectively.
-            </p>
-          </article>
-
-          <article class="project-card">
-            <h4>3) Learning Platform</h4>
-            <p>
-              A modern e-learning environment that provides structured courses,
-              interactive lessons, and progress tracking.
-            </p>
-          </article>
+          <label class="field">
+            <span>Default workshop year</span>
+            <input id="yearInput" type="number" value="2026" min="2000" max="2099" />
+          </label>
         </div>
+
+        <form id="studentForm" class="student-form">
+          <label class="field">
+            <span>Student name</span>
+            <input id="nameInput" type="text" placeholder="e.g., Aditi Sharma" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="emailInput" type="email" placeholder="e.g., aditi@example.com" required />
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <input id="studentYearInput" type="number" placeholder="e.g., 2026" min="2000" max="2099" />
+          </label>
+          <button class="primary" type="submit">Add Registered Student</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Year</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button id="sendAllButton" class="primary" type="button">Send To All Registered Students</button>
+          <button id="clearButton" class="secondary" type="button">Clear List</button>
+        </div>
+
+        <p id="statusText" class="status" aria-live="polite"></p>
+
+        <section class="preview-block">
+          <h4>Certificate Preview</h4>
+          <div id="certificatePreview" class="certificate">
+            <div class="overlay">
+              <p class="small">CERTIFICATE OF PARTICIPATION</p>
+              <h5 id="previewName">Student Name</h5>
+              <p class="year">Year: <span id="previewYear">2026</span></p>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
 
     <footer>
       <p>© 2026 ASTUTE Tech. All rights reserved.</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
